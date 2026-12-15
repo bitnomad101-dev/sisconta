@@ -15,9 +15,11 @@ services:
       retries: 10
 
   backend:
-    build: ./backend
+    build:
+      context: ../backend
+      dockerfile: ../docker/backend.Dockerfile
     restart: unless-stopped
-    env_file: .env
+    env_file: ../.env
     environment:
       POSTGRES_HOST: db
       POSTGRES_PORT: 5432
@@ -35,7 +37,10 @@ services:
 
   frontend:
     build:
-      context: ./frontend
+      context: ../frontend
+      dockerfile: ../docker/frontend.Dockerfile
+      additional_contexts:
+        dockerconf: ./
       args:
         VITE_API_URL: ${VITE_API_URL:-/api}
     restart: unless-stopped

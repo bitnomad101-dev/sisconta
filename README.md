@@ -30,17 +30,17 @@ conexión a Internet.
 Requisitos: Docker Engine y Docker Compose v2.
 
 ```bash
-cp .env.example .env
+cp docker/.env.example .env
 # Edite .env: cambie DJANGO_SECRET_KEY, POSTGRES_PASSWORD y DJANGO_ALLOWED_HOSTS
 
-docker compose up -d --build
+docker compose -f docker/docker-compose.yml up -d --build
 
 # Crear catálogo contable + datos de demostración (opcional)
-docker compose exec backend python manage.py seed_demo
+docker compose -f docker/docker-compose.yml exec backend python manage.py seed_demo
 
 # O solo catálogos, sin datos de demostración
-docker compose exec backend python manage.py seed_demo --no-demo
-docker compose exec backend python manage.py createsuperuser
+docker compose -f docker/docker-compose.yml exec backend python manage.py seed_demo --no-demo
+docker compose -f docker/docker-compose.yml exec backend python manage.py createsuperuser
 ```
 
 La aplicación queda disponible en:
@@ -112,6 +112,12 @@ sisconta/
 │   │   └── taxes/         # Impuestos, escalas y declaraciones
 │   ├── config/            # Settings y URLs
 │   └── requirements.txt
+├── docker/
+│   ├── docker-compose.yml # Orquestación (db + backend + frontend)
+│   ├── .env.example       # Variables de entorno para despliegue
+│   ├── backend.Dockerfile # Imagen del backend
+│   ├── frontend.Dockerfile# Imagen del frontend
+│   └── nginx.conf         # Proxy web/API para el frontend
 ├── frontend/
 │   └── src/
 │       ├── api/           # Cliente HTTP
@@ -120,8 +126,6 @@ sisconta/
 │       ├── layouts/       # Layout principal
 │       ├── pages/         # Pantallas por módulo
 │       └── types/         # Tipos TypeScript
-├── docker-compose.yml
-├── .env.example
 └── docs/
 ```
 

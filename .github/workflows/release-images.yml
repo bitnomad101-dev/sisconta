@@ -28,11 +28,11 @@ jobs:
         include:
           - component: backend
             context: ./backend
-            dockerfile: ./backend/Dockerfile
+            dockerfile: ./docker/backend.Dockerfile
             image_name: sisconta-backend
           - component: frontend
             context: ./frontend
-            dockerfile: ./frontend/Dockerfile
+            dockerfile: ./docker/frontend.Dockerfile
             image_name: sisconta-frontend
 
     steps:
@@ -72,5 +72,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=${{ matrix.component }}
           cache-to: type=gha,mode=max,scope=${{ matrix.component }}
+          build-contexts: |
+            dockerconf=./docker
           build-args: |
             VITE_API_URL=/api

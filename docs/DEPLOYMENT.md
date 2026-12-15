@@ -16,7 +16,7 @@ instalación sea reproducible.
 
 ## Variables de entorno
 
-Copie `.env.example` a `.env` y ajuste:
+Copie `docker/.env.example` a `.env` (en la raíz del proyecto) y ajuste:
 
 | Variable | Descripción |
 | --- | --- |
@@ -55,10 +55,10 @@ cd /opt
 sudo mkdir sisconta && sudo chown "$USER":"$USER" sisconta
 # Copie el proyecto a /opt/sisconta
 cd /opt/sisconta
-cp .env.example .env
+cp docker/.env.example .env
 nano .env
 
-docker compose up -d --build
+docker compose -f docker/docker-compose.yml up -d --build
 ```
 
 El servicio `backend` ejecuta automáticamente:
@@ -73,11 +73,11 @@ Luego cree el catálogo inicial:
 
 ```bash
 # Catálogo contable/fiscal + empresa y datos demo
-docker compose exec backend python manage.py seed_demo
+docker compose -f docker/docker-compose.yml exec backend python manage.py seed_demo
 
 # O solo catálogos (recomendado en producción)
-docker compose exec backend python manage.py seed_demo --no-demo
-docker compose exec backend python manage.py createsuperuser
+docker compose -f docker/docker-compose.yml exec backend python manage.py seed_demo --no-demo
+docker compose -f docker/docker-compose.yml exec backend python manage.py createsuperuser
 ```
 
 Acceso:
@@ -89,7 +89,7 @@ Acceso:
 Verificación rápida:
 
 ```bash
-docker compose ps
+docker compose -f docker/docker-compose.yml ps
 curl -s http://localhost:8080/api/v1/auth/login/ \
   -H 'Content-Type: application/json' \
   -d '{"username":"admin","password":"admin123"}'
@@ -109,7 +109,7 @@ Si usó `seed_demo`, la empresa `DEMO001` y el usuario `admin/admin123` ya
 existen. **Cambie la contraseña inmediatamente** desde la aplicación o con:
 
 ```bash
-docker compose exec backend python manage.py changepassword admin
+docker compose -f docker/docker-compose.yml exec backend python manage.py changepassword admin
 ```
 
 ## Copias de seguridad
@@ -117,7 +117,7 @@ docker compose exec backend python manage.py changepassword admin
 ### Base de datos
 
 ```bash
-docker compose exec -T db pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" \
+docker compose -f docker/docker-compose.yml exec -T db pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" \
   > respaldo_sisconta_$(date +%F).sql
 ```
 
@@ -125,7 +125,7 @@ Restauración:
 
 ```bash
 cat respaldo_sisconta_YYYY-MM-DD.sql | \
-  docker compose exec -T db psql -U "$POSTGRES_USER" "$POSTGRES_DB"
+  docker compose -f docker/docker-compose.yml exec -T db psql -U "$POSTGRES_USER" "$POSTGRES_DB"
 ```
 
 ### Volúmenes
@@ -142,10 +142,10 @@ Programe copias diarias y guarde al menos una copia fuera del servidor.
 ```bash
 cd /opt/sisconta
 # Copie la nueva versión del código
-docker compose build
-docker compose up -d
-docker compose exec backend python manage.py migrate
-docker compose exec backend python manage.py collectstatic --noinput
+docker compose -f docker/docker-compose.yml build
+docker compose -f docker/docker-compose.yml up -d
+docker compose -f docker/docker-compose.yml exec backend python manage.py migrate
+docker compose -f docker/docker-compose.yml exec backend python manage.py collectstatic --noinput
 ```
 
 Las migraciones son acumulativas. Haga una copia de seguridad antes de cada
@@ -165,11 +165,11 @@ Traslade el archivo y el proyecto al servidor sin Internet:
 ```bash
 docker load -i sisconta-images.tar
 cd /opt/sisconta
-docker compose up -d --no-build
+docker compose -f docker/docker-compose.yml up -d --no-build
 ```
 
 Asegúrese de que las imágenes tengan los nombres que espera Compose. Puede
-verificarlos con `docker compose images`.
+verificarlos con `docker compose -f docker/docker-compose.yml images`.
 
 ## HTTPS y exposición fuera de la LAN
 
@@ -196,11 +196,11 @@ expone a Internet o a una red no confiable:
 ## Diagnóstico
 
 ```bash
-docker compose ps
-docker compose logs -f backend
-docker compose logs -f frontend
-docker compose exec backend python manage.py check
-docker compose exec backend python manage.py test apps
+docker compose -f docker/docker-compose.yml ps
+docker compose -f docker/docker-compose.yml logs -f backend
+docker compose -f docker/docker-compose.yml logs -f frontend
+docker compose -f docker/docker-compose.yml exec backend python manage.py check
+docker compose -f docker/docker-compose.yml exec backend python manage.py test apps
 ```
 
 Si el frontend muestra errores de red, verifique que Nginx pueda resolver
