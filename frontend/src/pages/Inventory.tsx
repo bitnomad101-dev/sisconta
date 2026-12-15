@@ -3,6 +3,7 @@ import { Plus, Package, ArrowDownLeft, ArrowUpRight } from 'lucide-react'
 import { api } from '../api/client'
 import { useCompanyId } from '../hooks/useAuth'
 import { useApi } from '../hooks/useApi'
+import { CanWrite } from '../components/Can'
 import { Card, PageHeader, Spinner, Button, Input, Select, Field, Modal, Badge, EmptyState, Alert } from '../components/ui'
 import { money, number, date, today } from '../utils/format'
 import type { Product } from '../types'
@@ -48,17 +49,17 @@ export default function Inventory() {
   return (
     <div>
       <PageHeader title="Inventario" subtitle="Existencias valoradas por costo promedio ponderado"
-        actions={<Button onClick={startNew}><Plus size={16} /> Nuevo movimiento</Button>} />
+        actions={<CanWrite><Button onClick={startNew}><Plus size={16} /> Nuevo movimiento</Button></CanWrite>} />
 
       <div className="mb-5 grid gap-4 sm:grid-cols-3">
-        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500">Valor del inventario</p><p className="mt-1 text-xl font-bold">{money(totalValue)}</p></Card>
-        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500">Productos con existencia</p><p className="mt-1 text-xl font-bold">{stock.filter((s) => Number(s.quantity) > 0).length}</p></Card>
-        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500">Movimientos</p><p className="mt-1 text-xl font-bold">{movements.length}</p></Card>
+        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Valor del inventario</p><p className="mt-1 text-xl font-bold">{money(totalValue)}</p></Card>
+        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Productos con existencia</p><p className="mt-1 text-xl font-bold">{stock.filter((s) => Number(s.quantity) > 0).length}</p></Card>
+        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Movimientos</p><p className="mt-1 text-xl font-bold">{movements.length}</p></Card>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-5">
         <Card className="xl:col-span-3">
-          <div className="border-b border-slate-100 px-5 py-4"><h3 className="text-sm font-semibold text-slate-800">Movimientos recientes</h3></div>
+          <div className="border-b border-slate-100 dark:border-slate-800 px-5 py-4"><h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Movimientos recientes</h3></div>
           {movements.length === 0 ? <EmptyState title="Sin movimientos" description="Registre entradas y salidas de inventario." /> : (
             <div className="overflow-x-auto">
               <table className="table-base">
@@ -66,7 +67,7 @@ export default function Inventory() {
                 <tbody>
                   {movements.slice(0, 20).map((m: any) => (
                     <tr key={m.id}>
-                      <td className="text-slate-500">{date(m.date)}</td>
+                      <td className="text-slate-500 dark:text-slate-400">{date(m.date)}</td>
                       <td className="font-medium">{m.product_name}</td>
                       <td><Badge tone={['IN', 'ADJUST_IN'].includes(m.movement_type) ? 'green' : 'amber'}>{['IN', 'ADJUST_IN'].includes(m.movement_type) ? 'Entrada' : 'Salida'}</Badge></td>
                       <td className="text-right tabular-nums">{number(m.quantity, 2)}</td>
@@ -80,12 +81,12 @@ export default function Inventory() {
           )}
         </Card>
         <Card className="xl:col-span-2">
-          <div className="border-b border-slate-100 px-5 py-4"><h3 className="text-sm font-semibold text-slate-800">Existencias</h3></div>
-          <div className="max-h-[28rem] divide-y divide-slate-100 overflow-y-auto">
+          <div className="border-b border-slate-100 dark:border-slate-800 px-5 py-4"><h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Existencias</h3></div>
+          <div className="max-h-[28rem] divide-y divide-slate-100 dark:divide-slate-800 overflow-y-auto">
             {stock.map((s: any) => (
               <div key={s.id} className="flex items-center justify-between px-5 py-3">
                 <div>
-                  <p className="text-sm font-medium text-slate-800">{s.product_name}</p>
+                  <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{s.product_name}</p>
                   <p className="text-xs text-slate-400">{s.product_code}</p>
                 </div>
                 <div className="text-right">
@@ -94,7 +95,7 @@ export default function Inventory() {
                 </div>
               </div>
             ))}
-            {stock.length === 0 && <p className="px-5 py-8 text-sm text-slate-500">Sin existencias registradas.</p>}
+            {stock.length === 0 && <p className="px-5 py-8 text-sm text-slate-500 dark:text-slate-400">Sin existencias registradas.</p>}
           </div>
         </Card>
       </div>

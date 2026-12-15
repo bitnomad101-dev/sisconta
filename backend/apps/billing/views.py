@@ -2,7 +2,9 @@ from datetime import date, timedelta
 from decimal import Decimal
 from django.db.models import Sum, Q
 from django.utils import timezone
-from rest_framework import viewsets, permissions, status
+from rest_framework import viewsets, permissions
+from apps.accounts.permissions import CompanyRolePermission
+from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes, action
 from rest_framework.response import Response
 from .models import Invoice, Payment
@@ -12,7 +14,7 @@ from apps.accounting.views import get_company
 
 
 class InvoiceViewSet(viewsets.ModelViewSet):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
     # Los documentos emitidos no se editan ni eliminan: se anulan y se crea
     # un documento nuevo para preservar la trazabilidad contable.
     http_method_names = ['get', 'post', 'head', 'options']
@@ -51,7 +53,7 @@ class InvoiceViewSet(viewsets.ModelViewSet):
 
 
 class PaymentViewSet(viewsets.ModelViewSet):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
     http_method_names = ['get', 'post', 'head', 'options']
 
     def get_queryset(self):
@@ -76,7 +78,7 @@ class PaymentViewSet(viewsets.ModelViewSet):
 
 
 @api_view(['GET'])
-@permission_classes([permissions.IsAuthenticated])
+@permission_classes([permissions.IsAuthenticated, CompanyRolePermission])
 def aging(request):
     c = get_company(request)
     if not c:

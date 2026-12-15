@@ -65,15 +65,15 @@ export default function Dashboard() {
         <div className="space-y-6">
           <Card>
             <CardHeader title="Tasas de cambio" subtitle="Referencia contra CUP" />
-            <div className="divide-y divide-slate-100">
-              {data.rates.length === 0 && <p className="px-5 py-6 text-sm text-slate-500">Sin tasas registradas.</p>}
+            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+              {data.rates.length === 0 && <p className="px-5 py-6 text-sm text-slate-500 dark:text-slate-400">Sin tasas registradas.</p>}
               {data.rates.map((r: any) => (
                 <div key={r.code} className="flex items-center justify-between px-5 py-3">
                   <div>
-                    <p className="text-sm font-semibold text-slate-800">{r.code}</p>
+                    <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{r.code}</p>
                     <p className="text-xs text-slate-400">{r.source} · {date(r.date)}</p>
                   </div>
-                  <p className="text-sm font-bold text-slate-900">{number(r.rate, 2)} <span className="text-xs font-normal text-slate-400">CUP</span></p>
+                  <p className="text-sm font-bold text-slate-900 dark:text-slate-100">{number(r.rate, 2)} <span className="text-xs font-normal text-slate-400">CUP</span></p>
                 </div>
               ))}
             </div>
@@ -82,16 +82,16 @@ export default function Dashboard() {
             <CardHeader title="Inventario y tributos" />
             <div className="space-y-3 p-5">
               <div className="flex items-center justify-between text-sm">
-                <span className="flex items-center gap-2 text-slate-500"><Package size={15} /> Valor del inventario</span>
-                <span className="font-semibold text-slate-900">{money(k.inventory_value)}</span>
+                <span className="flex items-center gap-2 text-slate-500 dark:text-slate-400"><Package size={15} /> Valor del inventario</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-100">{money(k.inventory_value)}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="flex items-center gap-2 text-slate-500"><AlertTriangle size={15} /> Impuestos del mes</span>
-                <span className="font-semibold text-slate-900">{money(k.tax_month)}</span>
+                <span className="flex items-center gap-2 text-slate-500 dark:text-slate-400"><AlertTriangle size={15} /> Impuestos del mes</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-100">{money(k.tax_month)}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="flex items-center gap-2 text-slate-500"><ArrowDownRight size={15} /> Compras del mes</span>
-                <span className="font-semibold text-slate-900">{money(k.purchases_month)}</span>
+                <span className="flex items-center gap-2 text-slate-500 dark:text-slate-400"><ArrowDownRight size={15} /> Compras del mes</span>
+                <span className="font-semibold text-slate-900 dark:text-slate-100">{money(k.purchases_month)}</span>
               </div>
             </div>
           </Card>
@@ -108,9 +108,9 @@ export default function Dashboard() {
                 <tbody>
                   {data.recent_invoices.map((inv: any) => (
                     <tr key={inv.id}>
-                      <td className="font-semibold text-slate-900">{inv.number}</td>
+                      <td className="font-semibold text-slate-900 dark:text-slate-100">{inv.number}</td>
                       <td>{inv.contact}</td>
-                      <td className="text-slate-500">{date(inv.date)}</td>
+                      <td className="text-slate-500 dark:text-slate-400">{date(inv.date)}</td>
                       <td><Badge tone={inv.status === 'PAID' ? 'green' : inv.status === 'PARTIAL' ? 'amber' : 'blue'}>{statusLabel[inv.status] ?? inv.status}</Badge></td>
                       <td className="text-right font-semibold">{money(inv.total, inv.currency)}</td>
                     </tr>
@@ -132,7 +132,7 @@ export default function Dashboard() {
             ].map((a) => {
               const Icon = a.icon
               return (
-                <Link key={a.to} to={a.to} className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-4 text-sm font-medium text-slate-700 transition hover:border-brand-200 hover:bg-brand-50/40 hover:text-brand-700">
+                <Link key={a.to} to={a.to} className="flex flex-col items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/40 px-3 py-4 text-sm font-medium text-slate-700 dark:text-slate-200 transition hover:border-brand-200 hover:bg-brand-50/40 hover:text-brand-700">
                   <Icon size={20} /> {a.label}
                 </Link>
               )

@@ -1,4 +1,6 @@
-from rest_framework import viewsets, permissions, status
+from rest_framework import viewsets, permissions
+from apps.accounts.permissions import CompanyRolePermission
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from .models import Warehouse, Product, Stock, InventoryMovement
@@ -9,7 +11,7 @@ from apps.accounting.views import get_company
 
 class WarehouseViewSet(viewsets.ModelViewSet):
     serializer_class = WarehouseSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
     def get_queryset(self):
         c = get_company(self.request)
@@ -21,7 +23,7 @@ class WarehouseViewSet(viewsets.ModelViewSet):
 
 class ProductViewSet(viewsets.ModelViewSet):
     serializer_class = ProductSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
     def get_queryset(self):
         c = get_company(self.request)
@@ -40,7 +42,7 @@ class ProductViewSet(viewsets.ModelViewSet):
 
 class StockViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = StockSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
     def get_queryset(self):
         c = get_company(self.request)
@@ -49,7 +51,7 @@ class StockViewSet(viewsets.ReadOnlyModelViewSet):
 
 class MovementViewSet(viewsets.ModelViewSet):
     serializer_class = MovementSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
     def get_queryset(self):
         c = get_company(self.request)

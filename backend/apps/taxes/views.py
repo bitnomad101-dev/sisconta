@@ -2,6 +2,7 @@ from datetime import date
 from decimal import Decimal
 from django.db.models import Q
 from rest_framework import viewsets, permissions
+from apps.accounts.permissions import CompanyRolePermission
 from rest_framework.decorators import api_view, permission_classes, action
 from rest_framework.response import Response
 from .models import Tax, TaxScale, TaxDeclaration
@@ -13,7 +14,7 @@ from apps.accounting.views import get_company
 
 class TaxViewSet(viewsets.ModelViewSet):
     serializer_class = TaxSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
     def get_queryset(self):
         c = get_company(self.request)
@@ -25,7 +26,7 @@ class TaxViewSet(viewsets.ModelViewSet):
 
 class TaxScaleViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = TaxScaleSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
     def get_queryset(self):
         c = get_company(self.request)
@@ -34,7 +35,7 @@ class TaxScaleViewSet(viewsets.ReadOnlyModelViewSet):
 
 class TaxDeclarationViewSet(viewsets.ModelViewSet):
     serializer_class = TaxDeclarationSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
     http_method_names = ['get', 'post', 'head', 'options']
 
     def get_queryset(self):
@@ -72,7 +73,7 @@ class TaxDeclarationViewSet(viewsets.ModelViewSet):
 
 
 @api_view(['GET'])
-@permission_classes([permissions.IsAuthenticated])
+@permission_classes([permissions.IsAuthenticated, CompanyRolePermission])
 def tax_summary(request):
     c = get_company(request)
     if not c:
@@ -92,7 +93,7 @@ def tax_summary(request):
 
 
 @api_view(['GET'])
-@permission_classes([permissions.IsAuthenticated])
+@permission_classes([permissions.IsAuthenticated, CompanyRolePermission])
 def payroll_tax_preview(request):
     c = get_company(request)
     income = Decimal(request.query_params.get('income', '0'))

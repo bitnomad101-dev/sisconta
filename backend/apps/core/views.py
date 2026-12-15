@@ -1,4 +1,5 @@
 from rest_framework import viewsets, permissions
+from apps.accounts.permissions import CompanyRolePermission
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
@@ -9,12 +10,12 @@ from .serializers import CompanySerializer, CurrencySerializer, ExchangeRateSeri
 class CurrencyViewSet(viewsets.ModelViewSet):
     queryset = Currency.objects.all()
     serializer_class = CurrencySerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
 
 class ExchangeRateViewSet(viewsets.ModelViewSet):
     serializer_class = ExchangeRateSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
     def get_queryset(self):
         qs = ExchangeRate.objects.select_related('currency').all()
@@ -26,7 +27,7 @@ class ExchangeRateViewSet(viewsets.ModelViewSet):
 
 class CompanyViewSet(viewsets.ModelViewSet):
     serializer_class = CompanySerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
     http_method_names = ['get', 'post', 'put', 'patch', 'head', 'options']
 
     def get_queryset(self):
@@ -66,7 +67,7 @@ from rest_framework.response import Response
 
 
 @api_view(['GET'])
-@permission_classes([permissions.IsAuthenticated])
+@permission_classes([permissions.IsAuthenticated, CompanyRolePermission])
 def dashboard(request):
     from apps.accounting.views import get_company
     from apps.accounting.models import JournalLine

@@ -77,7 +77,7 @@ export default function PayrollPage() {
                 <tbody>
                   {payrolls.map((p) => (
                     <tr key={p.id}>
-                      <td className="font-semibold text-slate-900">{p.number}</td>
+                      <td className="font-semibold text-slate-900 dark:text-slate-100">{p.number}</td>
                       <td>{monthName(p.month)} {p.year}</td>
                       <td><Badge tone={p.status === 'PAID' ? 'green' : p.status === 'APPROVED' ? 'blue' : 'amber'}>{statusLabel[p.status] ?? p.status}</Badge></td>
                       <td className="text-right tabular-nums">{money(p.gross_total)}</td>
@@ -85,7 +85,7 @@ export default function PayrollPage() {
                       <td className="text-right font-semibold tabular-nums">{money(p.net_total)}</td>
                       <td>
                         <div className="flex justify-end gap-1">
-                          <button onClick={() => setSelected(p)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" title="Ver detalle"><Eye size={16} /></button>
+                          <button onClick={() => setSelected(p)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200" title="Ver detalle"><Eye size={16} /></button>
                           {p.status === 'DRAFT' && <button onClick={() => action(p, 'approve')} className="rounded-lg p-1.5 text-slate-400 hover:bg-blue-50 hover:text-blue-600" title="Aprobar y contabilizar"><CheckCircle2 size={16} /></button>}
                           {p.status === 'APPROVED' && <button onClick={() => action(p, 'pay')} className="rounded-lg p-1.5 text-slate-400 hover:bg-emerald-50 hover:text-emerald-600" title="Pagar nómina"><Banknote size={16} /></button>}
                         </div>
@@ -104,7 +104,7 @@ export default function PayrollPage() {
               <thead><tr><th>Empleado</th><th>Cargo</th><th>Área</th><th className="text-right">Salario básico</th><th>Estado</th></tr></thead>
               <tbody>
                 {employees.map((e) => (
-                  <tr key={e.id}><td className="font-medium">{e.name}</td><td className="text-slate-500">{e.position || '—'}</td><td className="text-slate-500">{e.department || '—'}</td><td className="text-right tabular-nums">{money(e.base_salary)}</td><td>{e.active ? <Badge tone="green">Activo</Badge> : <Badge>Inactivo</Badge>}</td></tr>
+                  <tr key={e.id}><td className="font-medium">{e.name}</td><td className="text-slate-500 dark:text-slate-400">{e.position || '—'}</td><td className="text-slate-500 dark:text-slate-400">{e.department || '—'}</td><td className="text-right tabular-nums">{money(e.base_salary)}</td><td>{e.active ? <Badge tone="green">Activo</Badge> : <Badge>Inactivo</Badge>}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -125,7 +125,7 @@ export default function PayrollPage() {
             <Field label="Año"><Input type="number" value={form.year} onChange={(e) => setForm({ ...form, year: e.target.value })} /></Field>
           </div>
           <Field label="Fecha de cálculo"><Input type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} /></Field>
-          <p className="rounded-xl bg-slate-50 p-3 text-xs text-slate-500">Se calcularán IIP, contribución especial a la seguridad social, 14% de SS patronal y 5% de IFT para todos los empleados activos.</p>
+          <p className="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 text-xs text-slate-500 dark:text-slate-400">Se calcularán IIP, contribución especial a la seguridad social, 14% de SS patronal y 5% de IFT para todos los empleados activos.</p>
           <div className="flex justify-end gap-2"><Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancelar</Button><Button type="submit" loading={saving}>Calcular</Button></div>
         </form>
       </Modal>
@@ -147,7 +147,7 @@ export default function PayrollPage() {
 
       <Modal open={!!selected} onClose={() => setSelected(null)} title={`Nómina ${selected?.number ?? ''}`} wide>
         {selected && (
-          <div className="overflow-hidden rounded-xl border border-slate-200">
+          <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
             <table className="table-base">
               <thead><tr><th>Empleado</th><th className="text-right">Devengado</th><th className="text-right">IIP</th><th className="text-right">SS especial</th><th className="text-right">Neto</th><th className="text-right">SS patronal</th><th className="text-right">IFT</th></tr></thead>
               <tbody>

@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { Save, Plus, Building2, Coins, ShieldCheck } from 'lucide-react'
 import { api } from '../api/client'
 import { useAuth, useCompanyId } from '../hooks/useAuth'
+import { CanWrite, CanAdmin } from '../components/Can'
 import { useApi } from '../hooks/useApi'
 import { Card, CardHeader, PageHeader, Spinner, Button, Input, Select, Field, Badge, Alert, Tabs, Modal, EmptyState } from '../components/ui'
 import { date, number, today } from '../utils/format'
@@ -97,7 +98,7 @@ export default function Settings() {
                   <thead><tr><th>Fecha</th><th>Moneda</th><th className="text-right">Tasa (CUP)</th><th>Fuente</th><th>Nota</th></tr></thead>
                   <tbody>
                     {rates.map((r: any) => (
-                      <tr key={r.id}><td className="text-slate-500">{date(r.date)}</td><td className="font-semibold">{r.currency_code}</td><td className="text-right font-semibold tabular-nums">{number(r.rate, 4)}</td><td><Badge tone={r.source === 'BCC' ? 'green' : r.source === 'INFORMAL' ? 'amber' : 'blue'}>{r.source}</Badge></td><td className="text-slate-500">{r.note}</td></tr>
+                      <tr key={r.id}><td className="text-slate-500 dark:text-slate-400">{date(r.date)}</td><td className="font-semibold">{r.currency_code}</td><td className="text-right font-semibold tabular-nums">{number(r.rate, 4)}</td><td><Badge tone={r.source === 'BCC' ? 'green' : r.source === 'INFORMAL' ? 'amber' : 'blue'}>{r.source}</Badge></td><td className="text-slate-500 dark:text-slate-400">{r.note}</td></tr>
                     ))}
                   </tbody>
                 </table>
@@ -106,7 +107,7 @@ export default function Settings() {
           </Card>
           <Card>
             <CardHeader title="Monedas" subtitle="Catálogo del sistema" />
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100 dark:divide-slate-800">
               {loadingCur ? <Spinner /> : currencies.map((c: any) => (
                 <div key={c.id} className="flex items-center justify-between px-5 py-3">
                   <div><p className="text-sm font-semibold">{c.code}</p><p className="text-xs text-slate-400">{c.name}</p></div>
@@ -122,10 +123,10 @@ export default function Settings() {
         <div className="grid gap-6 xl:grid-cols-2">
           <Card>
             <CardHeader title="Seguridad de la cuenta" subtitle="Autenticación por token" />
-            <div className="space-y-3 p-5 text-sm text-slate-600">
+            <div className="space-y-3 p-5 text-sm text-slate-600 dark:text-slate-300">
               <div className="flex items-center gap-3 rounded-xl bg-emerald-50 p-4 text-emerald-700"><ShieldCheck size={20} /><span>Acceso protegido con token y sesión. Cambie la contraseña del usuario administrador en producción.</span></div>
               <p>El sistema está diseñado para funcionar en la red local del negocio. Se recomienda:</p>
-              <ul className="list-disc space-y-1 pl-5 text-slate-500">
+              <ul className="list-disc space-y-1 pl-5 text-slate-500 dark:text-slate-400">
                 <li>Usar HTTPS en la red local.</li>
                 <li>Realizar copias de seguridad diarias de la base de datos.</li>
                 <li>Asignar roles de administrador, contador y consulta.</li>
@@ -135,10 +136,10 @@ export default function Settings() {
           </Card>
           <Card>
             <CardHeader title="Respaldo y datos" subtitle="Operación sin internet" />
-            <div className="space-y-4 p-5 text-sm text-slate-600">
-              <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-4"><Building2 size={20} className="text-slate-500" /><span>Empresa: <strong>{company.name}</strong> ({company.code})</span></div>
-              <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-4"><Coins size={20} className="text-slate-500" /><span>Moneda funcional: <strong>{currencies.find((c: any) => c.id === company.functional_currency)?.code ?? 'CUP'}</strong></span></div>
-              <p>La base de datos puede respaldarse con el comando <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">docker compose exec backend python manage.py dumpdata</code>.</p>
+            <div className="space-y-4 p-5 text-sm text-slate-600 dark:text-slate-300">
+              <div className="flex items-center gap-3 rounded-xl bg-slate-50 dark:bg-slate-950 p-4"><Building2 size={20} className="text-slate-500 dark:text-slate-400" /><span>Empresa: <strong>{company.name}</strong> ({company.code})</span></div>
+              <div className="flex items-center gap-3 rounded-xl bg-slate-50 dark:bg-slate-950 p-4"><Coins size={20} className="text-slate-500 dark:text-slate-400" /><span>Moneda funcional: <strong>{currencies.find((c: any) => c.id === company.functional_currency)?.code ?? 'CUP'}</strong></span></div>
+              <p>La base de datos puede respaldarse con el comando <code className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-xs">docker compose exec backend python manage.py dumpdata</code>.</p>
             </div>
           </Card>
         </div>

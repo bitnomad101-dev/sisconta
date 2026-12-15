@@ -48,14 +48,14 @@ export default function Login() {
         <p className="text-xs text-emerald-100/70">Funciona en su red local, sin depender de internet.</p>
       </div>
 
-      <div className="flex w-full items-center justify-center bg-slate-50 p-6 lg:w-1/2">
+      <div className="flex w-full items-center justify-center bg-slate-50 dark:bg-slate-950 p-6 lg:w-1/2">
         <div className="w-full max-w-md">
           <div className="mb-8 lg:hidden">
             <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-600 text-white"><Calculator size={22} /></div>
-            <h1 className="text-2xl font-bold text-slate-900">Sisconta</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Sisconta</h1>
           </div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Iniciar sesión</h2>
-          <p className="mt-1 text-sm text-slate-500">Acceda con su usuario del sistema.</p>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Iniciar sesión</h2>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Acceda con su usuario del sistema.</p>
           <form onSubmit={submit} className="mt-7 space-y-4">
             {error && <Alert>{error}</Alert>}
             <div>

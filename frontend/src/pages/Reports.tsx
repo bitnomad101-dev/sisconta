@@ -57,9 +57,9 @@ export default function Reports() {
 
       {active && tab === 'trial' && trial && (
         <Card>
-          <div className="border-b border-slate-100 px-5 py-4">
+          <div className="border-b border-slate-100 dark:border-slate-800 px-5 py-4">
             <h3 className="text-base font-semibold">Balance de comprobación de saldos</h3>
-            <p className="text-sm text-slate-500">{date(start)} – {date(end)}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{date(start)} – {date(end)}</p>
           </div>
           <div className="overflow-x-auto">
             <table className="table-base">
@@ -69,7 +69,7 @@ export default function Reports() {
                   <tr key={i}><td className="font-mono text-xs font-semibold">{r.code}</td><td>{r.name}</td><td className="text-right tabular-nums">{money(r.debit)}</td><td className="text-right tabular-nums">{money(r.credit)}</td><td className={`text-right font-semibold tabular-nums ${Number(r.balance) < 0 ? 'text-rose-600' : ''}`}>{money(r.balance)}</td></tr>
                 ))}
               </tbody>
-              <tfoot><tr className="bg-slate-50 font-bold"><td colSpan={2} className="px-4 py-3">Totales</td><td className="px-4 py-3 text-right tabular-nums">{money(trial.total_debit)}</td><td className="px-4 py-3 text-right tabular-nums">{money(trial.total_credit)}</td><td></td></tr></tfoot>
+              <tfoot><tr className="bg-slate-50 dark:bg-slate-950 font-bold"><td colSpan={2} className="px-4 py-3">Totales</td><td className="px-4 py-3 text-right tabular-nums">{money(trial.total_debit)}</td><td className="px-4 py-3 text-right tabular-nums">{money(trial.total_credit)}</td><td></td></tr></tfoot>
             </table>
           </div>
           {trialRows.length === 0 && <EmptyState title="Sin movimientos" description="No hay asientos contabilizados en el período." />}
@@ -78,14 +78,14 @@ export default function Reports() {
 
       {active && tab === 'income' && income && (
         <Card>
-          <div className="border-b border-slate-100 px-5 py-4">
+          <div className="border-b border-slate-100 dark:border-slate-800 px-5 py-4">
             <h3 className="text-base font-semibold">Estado de resultados</h3>
-            <p className="text-sm text-slate-500">{date(start)} – {date(end)}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{date(start)} – {date(end)}</p>
           </div>
           <div className="space-y-6 p-5">
             <Section title="Ingresos" items={income.income} total={income.total_income} tone="green" />
             <Section title="Costos de ventas" items={income.costs} total={income.total_costs} tone="amber" />
-            <div className="flex justify-between border-y border-slate-200 py-2 text-sm font-bold"><span>Utilidad bruta</span><span>{money(income.gross_profit)}</span></div>
+            <div className="flex justify-between border-y border-slate-200 dark:border-slate-700 py-2 text-sm font-bold"><span>Utilidad bruta</span><span>{money(income.gross_profit)}</span></div>
             <Section title="Gastos de operación" items={income.expenses} total={income.total_expenses} tone="red" />
             <div className={`flex justify-between rounded-xl px-4 py-3 text-base font-bold ${Number(income.net_profit) >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
               <span>Resultado del período</span><span>{money(income.net_profit)}</span>
@@ -96,9 +96,9 @@ export default function Reports() {
 
       {active && tab === 'balance' && balance && (
         <Card>
-          <div className="border-b border-slate-100 px-5 py-4">
+          <div className="border-b border-slate-100 dark:border-slate-800 px-5 py-4">
             <h3 className="text-base font-semibold">Balance general</h3>
-            <p className="text-sm text-slate-500">Al {date(end)}</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Al {date(end)}</p>
           </div>
           <div className="grid gap-8 p-5 lg:grid-cols-2">
             <div className="space-y-6">
@@ -107,10 +107,10 @@ export default function Reports() {
             <div className="space-y-6">
               <Section title="Pasivos" items={balance.liabilities} total={balance.total_liabilities} tone="red" />
               <Section title="Patrimonio" items={balance.equity} total={balance.total_equity} tone="violet" />
-              <div className="flex justify-between border-t border-slate-200 pt-3 text-sm font-bold"><span>Pasivo + Patrimonio</span><span>{money(Number(balance.total_liabilities) + Number(balance.total_equity))}</span></div>
+              <div className="flex justify-between border-t border-slate-200 dark:border-slate-700 pt-3 text-sm font-bold"><span>Pasivo + Patrimonio</span><span>{money(Number(balance.total_liabilities) + Number(balance.total_equity))}</span></div>
             </div>
           </div>
-          <div className="border-t border-slate-100 px-5 py-3">
+          <div className="border-t border-slate-100 dark:border-slate-800 px-5 py-3">
             <Badge tone={balance.balanced ? 'green' : 'red'}>{balance.balanced ? 'Balance cuadrado' : 'Balance descuadrado'}</Badge>
           </div>
         </Card>
@@ -124,12 +124,12 @@ function Section({ title, items, total, tone }: { title: string; items: Statemen
   return (
     <div>
       <h4 className={`mb-2 text-sm font-bold uppercase tracking-wide ${colors[tone]}`}>{title}</h4>
-      <div className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+      <div className="divide-y divide-slate-100 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
         {items.map((it, i) => (
           <div key={i} className="flex items-center justify-between px-4 py-2.5 text-sm"><span><span className="mr-2 font-mono text-xs text-slate-400">{it.code}</span>{it.name}</span><span className="tabular-nums">{money(it.amount)}</span></div>
         ))}
         {items.length === 0 && <p className="px-4 py-3 text-sm text-slate-400">Sin movimientos.</p>}
-        <div className="flex justify-between bg-slate-50 px-4 py-2.5 text-sm font-bold"><span>Total {title.toLowerCase()}</span><span>{money(total)}</span></div>
+        <div className="flex justify-between bg-slate-50 dark:bg-slate-950 px-4 py-2.5 text-sm font-bold"><span>Total {title.toLowerCase()}</span><span>{money(total)}</span></div>
       </div>
     </div>
   )

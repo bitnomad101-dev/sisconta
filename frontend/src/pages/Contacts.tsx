@@ -3,6 +3,7 @@ import { Plus, Search, Pencil, Users } from 'lucide-react'
 import { api } from '../api/client'
 import { useCompanyId } from '../hooks/useAuth'
 import { useApi } from '../hooks/useApi'
+import { CanWrite } from '../components/Can'
 import { Card, PageHeader, Spinner, Button, Input, Select, Field, Modal, Badge, EmptyState, Alert, Tabs } from '../components/ui'
 import type { Contact } from '../types'
 
@@ -50,9 +51,9 @@ export default function Contacts() {
   return (
     <div>
       <PageHeader title="Clientes y proveedores" subtitle="Terceros vinculados a facturas, cobros y pagos"
-        actions={<Button onClick={startNew}><Plus size={16} /> Nuevo tercero</Button>} />
+        actions={<CanWrite><Button onClick={startNew}><Plus size={16} /> Nuevo tercero</Button></CanWrite>} />
       <Card>
-        <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-slate-100 dark:border-slate-800 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative max-w-sm flex-1">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <Input placeholder="Buscar por nombre o NIT…" className="pl-9" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -71,16 +72,16 @@ export default function Contacts() {
                   <tr key={c.id}>
                     <td>
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-slate-500"><Users size={16} /></div>
-                        <div><p className="font-semibold text-slate-900">{c.name}</p><p className="text-xs text-slate-400">{c.province || '—'}</p></div>
+                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"><Users size={16} /></div>
+                        <div><p className="font-semibold text-slate-900 dark:text-slate-100">{c.name}</p><p className="text-xs text-slate-400">{c.province || '—'}</p></div>
                       </div>
                     </td>
                     <td><Badge tone={c.contact_type === 'CUSTOMER' ? 'blue' : c.contact_type === 'SUPPLIER' ? 'amber' : 'violet'}>{typeLabel[c.contact_type]}</Badge></td>
-                    <td className="text-slate-500">{c.tax_id || '—'}</td>
-                    <td className="text-slate-500"><p>{c.phone || '—'}</p><p className="text-xs">{c.email}</p></td>
-                    <td className="text-slate-500">{c.credit_days} días</td>
+                    <td className="text-slate-500 dark:text-slate-400">{c.tax_id || '—'}</td>
+                    <td className="text-slate-500 dark:text-slate-400"><p>{c.phone || '—'}</p><p className="text-xs">{c.email}</p></td>
+                    <td className="text-slate-500 dark:text-slate-400">{c.credit_days} días</td>
                     <td>{c.active ? <Badge tone="green">Activo</Badge> : <Badge>Inactivo</Badge>}</td>
-                    <td><button onClick={() => startEdit(c)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><Pencil size={16} /></button></td>
+                    <td><button onClick={() => startEdit(c)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200"><Pencil size={16} /></button></td>
                   </tr>
                 ))}
               </tbody>
@@ -108,7 +109,7 @@ export default function Contacts() {
             <Field label="Días de crédito"><Input type="number" min="0" value={form.credit_days} onChange={(e) => setForm({ ...form, credit_days: e.target.value })} /></Field>
             <Field label="Dirección" className="sm:col-span-2"><Input value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} /></Field>
           </div>
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
             <input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} className="rounded border-slate-300" /> Activo
           </label>
           <div className="flex justify-end gap-2 pt-2">

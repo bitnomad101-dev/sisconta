@@ -1,4 +1,6 @@
-from rest_framework import viewsets, permissions, status
+from rest_framework import viewsets, permissions
+from apps.accounts.permissions import CompanyRolePermission
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from .models import BankAccount, BankTransaction, Reconciliation
@@ -9,7 +11,7 @@ from apps.accounting.views import get_company
 
 class BankAccountViewSet(viewsets.ModelViewSet):
     serializer_class = BankAccountSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
     # No se eliminan cuentas con movimientos: se desactivan para conservar el historial.
     http_method_names = ['get', 'post', 'put', 'patch', 'head', 'options']
 
@@ -23,7 +25,7 @@ class BankAccountViewSet(viewsets.ModelViewSet):
 
 class BankTransactionViewSet(viewsets.ModelViewSet):
     serializer_class = BankTransactionSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
     http_method_names = ['get', 'post', 'head', 'options']
 
     def get_queryset(self):
@@ -52,7 +54,7 @@ class BankTransactionViewSet(viewsets.ModelViewSet):
 
 class ReconciliationViewSet(viewsets.ModelViewSet):
     serializer_class = ReconciliationSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
     http_method_names = ['get', 'post', 'head', 'options']
 
     def get_queryset(self):

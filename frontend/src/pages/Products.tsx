@@ -3,6 +3,7 @@ import { Plus, Search, Pencil, Package, AlertTriangle } from 'lucide-react'
 import { api } from '../api/client'
 import { useCompanyId } from '../hooks/useAuth'
 import { useApi } from '../hooks/useApi'
+import { CanWrite } from '../components/Can'
 import { Card, PageHeader, Spinner, Button, Input, Select, Field, Modal, Badge, EmptyState, Alert } from '../components/ui'
 import { money, number } from '../utils/format'
 import type { Account, Product, Tax } from '../types'
@@ -60,14 +61,14 @@ export default function Products() {
   return (
     <div>
       <PageHeader title="Productos y servicios" subtitle="Catálogo, precios, impuestos y control de existencias"
-        actions={<Button onClick={startNew}><Plus size={16} /> Nuevo producto</Button>} />
+        actions={<CanWrite><Button onClick={startNew}><Plus size={16} /> Nuevo producto</Button></CanWrite>} />
       <div className="mb-5 grid gap-4 sm:grid-cols-3">
-        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500">Productos</p><p className="mt-1 text-xl font-bold">{products.length}</p></Card>
-        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500">Valor inventario</p><p className="mt-1 text-xl font-bold">{money(inventoryValue)}</p></Card>
-        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500">Bajo stock</p><p className={`mt-1 text-xl font-bold ${lowStock.length ? 'text-amber-600' : ''}`}>{lowStock.length}</p></Card>
+        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Productos</p><p className="mt-1 text-xl font-bold">{products.length}</p></Card>
+        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Valor inventario</p><p className="mt-1 text-xl font-bold">{money(inventoryValue)}</p></Card>
+        <Card className="p-4"><p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Bajo stock</p><p className={`mt-1 text-xl font-bold ${lowStock.length ? 'text-amber-600' : ''}`}>{lowStock.length}</p></Card>
       </div>
       <Card>
-        <div className="border-b border-slate-100 p-4">
+        <div className="border-b border-slate-100 dark:border-slate-800 p-4">
           <div className="relative max-w-sm">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <Input placeholder="Buscar producto…" className="pl-9" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -84,8 +85,8 @@ export default function Products() {
                     <tr key={p.id}>
                       <td>
                         <div className="flex items-center gap-3">
-                          <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${low ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 text-slate-500'}`}><Package size={16} /></div>
-                          <div><p className="font-semibold text-slate-900">{p.name}</p><p className="text-xs text-slate-400">{p.code}</p></div>
+                          <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${low ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}`}><Package size={16} /></div>
+                          <div><p className="font-semibold text-slate-900 dark:text-slate-100">{p.name}</p><p className="text-xs text-slate-400">{p.code}</p></div>
                         </div>
                       </td>
                       <td><Badge tone={p.product_type === 'GOOD' ? 'blue' : 'violet'}>{p.product_type === 'GOOD' ? 'Bien' : 'Servicio'}</Badge></td>
@@ -95,8 +96,8 @@ export default function Products() {
                         {p.controls_inventory ? <span className={low ? 'font-semibold text-amber-600' : ''}>{number(p.stock_quantity ?? 0, 2)} {low && <AlertTriangle size={12} className="inline" />}</span> : <span className="text-slate-400">—</span>}
                       </td>
                       <td className="text-right tabular-nums">{money(p.cost)}</td>
-                      <td className="text-sm text-slate-500">{taxes.find((t) => t.id === p.default_tax)?.rate ?? '—'}%</td>
-                      <td><button onClick={() => startEdit(p)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><Pencil size={16} /></button></td>
+                      <td className="text-sm text-slate-500 dark:text-slate-400">{taxes.find((t) => t.id === p.default_tax)?.rate ?? '—'}%</td>
+                      <td><button onClick={() => startEdit(p)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200"><Pencil size={16} /></button></td>
                     </tr>
                   )
                 })}
@@ -154,8 +155,8 @@ export default function Products() {
             <Field label="Descripción" className="sm:col-span-2"><Input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></Field>
           </div>
           <div className="flex flex-wrap gap-4">
-            <label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={form.controls_inventory} onChange={(e) => setForm({ ...form, controls_inventory: e.target.checked })} className="rounded border-slate-300" /> Controla inventario</label>
-            <label className="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} className="rounded border-slate-300" /> Activo</label>
+            <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200"><input type="checkbox" checked={form.controls_inventory} onChange={(e) => setForm({ ...form, controls_inventory: e.target.checked })} className="rounded border-slate-300" /> Controla inventario</label>
+            <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200"><input type="checkbox" checked={form.active} onChange={(e) => setForm({ ...form, active: e.target.checked })} className="rounded border-slate-300" /> Activo</label>
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="secondary" onClick={() => setOpen(false)}>Cancelar</Button>

@@ -1,4 +1,5 @@
 from rest_framework import viewsets, permissions
+from apps.accounts.permissions import CompanyRolePermission
 from django.db.models import Sum
 from .models import Contact
 from .serializers import ContactSerializer
@@ -7,7 +8,7 @@ from apps.accounting.views import get_company
 
 class ContactViewSet(viewsets.ModelViewSet):
     serializer_class = ContactSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
     def get_queryset(self):
         company = get_company(self.request)

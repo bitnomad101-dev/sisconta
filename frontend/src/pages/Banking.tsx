@@ -83,9 +83,9 @@ export default function Banking() {
           {banks.length === 0 ? <EmptyState title="Sin cuentas bancarias" description="Registre sus cuentas para controlar los saldos." action={<Button onClick={() => setOpen(true)}><Plus size={16} /> Nueva cuenta</Button>} /> : (
             <div className="grid gap-4 p-5 sm:grid-cols-2 xl:grid-cols-3">
               {banks.map((b) => (
-                <div key={b.id} className="rounded-2xl border border-slate-200 p-5">
+                <div key={b.id} className="rounded-2xl border border-slate-200 dark:border-slate-700 p-5">
                   <div className="flex items-center justify-between"><Badge tone="blue">{b.currency_code}</Badge><span className="text-xs text-slate-400">{b.bank_name}</span></div>
-                  <p className="mt-3 text-lg font-bold text-slate-900">{b.name}</p>
+                  <p className="mt-3 text-lg font-bold text-slate-900 dark:text-slate-100">{b.name}</p>
                   <p className="text-xs text-slate-400">{b.number || 'Sin número'}</p>
                   <p className="mt-4 text-2xl font-bold tracking-tight text-brand-700">{money(b.balance)}</p>
                 </div>
@@ -97,7 +97,7 @@ export default function Banking() {
 
       {tab === 'transactions' && (
         <Card>
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-5 py-3">
             <h3 className="text-sm font-semibold">Movimientos bancarios</h3>
             <Button variant="secondary" onClick={() => { setTxOpen(true); setTxForm({ ...txForm, bank_account: banks[0] ? String(banks[0].id) : '' }); setError('') }}><Plus size={15} /> Nuevo movimiento</Button>
           </div>
@@ -108,7 +108,7 @@ export default function Banking() {
                 <tbody>
                   {txs.map((t) => (
                     <tr key={t.id}>
-                      <td className="text-slate-500">{date(t.date)}</td><td>{t.description}</td>
+                      <td className="text-slate-500 dark:text-slate-400">{date(t.date)}</td><td>{t.description}</td>
                       <td><Badge tone={Number(t.debit) > 0 ? 'green' : 'amber'}>{t.transaction_type}</Badge></td>
                       <td className="text-right tabular-nums">{Number(t.debit) ? money(t.debit) : '—'}</td>
                       <td className="text-right tabular-nums">{Number(t.credit) ? money(t.credit) : '—'}</td>
@@ -125,7 +125,7 @@ export default function Banking() {
 
       {tab === 'recon' && (
         <Card>
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-5 py-3">
             <h3 className="text-sm font-semibold">Conciliaciones</h3>
             <Button variant="secondary" onClick={() => { setRecOpen(true); setError('') }}><Plus size={15} /> Nueva conciliación</Button>
           </div>
@@ -135,7 +135,7 @@ export default function Banking() {
                 <thead><tr><th>Cuenta</th><th>Período</th><th className="text-right">Saldo banco</th><th className="text-right">Saldo libros</th><th className="text-right">Diferencia</th></tr></thead>
                 <tbody>
                   {recs.map((r: any) => (
-                    <tr key={r.id}><td>{banks.find((b) => b.id === r.bank_account)?.name ?? r.bank_account}</td><td className="text-slate-500">{date(r.period_start)} – {date(r.period_end)}</td><td className="text-right tabular-nums">{money(r.bank_balance)}</td><td className="text-right tabular-nums">{money(r.book_balance)}</td><td className={`text-right font-semibold tabular-nums ${Number(r.difference) !== 0 ? 'text-rose-600' : 'text-emerald-600'}`}>{money(r.difference)}</td></tr>
+                    <tr key={r.id}><td>{banks.find((b) => b.id === r.bank_account)?.name ?? r.bank_account}</td><td className="text-slate-500 dark:text-slate-400">{date(r.period_start)} – {date(r.period_end)}</td><td className="text-right tabular-nums">{money(r.bank_balance)}</td><td className="text-right tabular-nums">{money(r.book_balance)}</td><td className={`text-right font-semibold tabular-nums ${Number(r.difference) !== 0 ? 'text-rose-600' : 'text-emerald-600'}`}>{money(r.difference)}</td></tr>
                   ))}
                 </tbody>
               </table>

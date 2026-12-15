@@ -76,11 +76,11 @@ export default function Crypto() {
                 <div><p className="text-xs text-slate-400">Cantidad</p><p className="font-semibold tabular-nums">{number(w.quantity, 8)}</p></div>
                 <div><p className="text-xs text-slate-400">Costo promedio</p><p className="font-semibold tabular-nums">{money(w.average_cost)}</p></div>
               </div>
-              <p className="mt-3 border-t border-slate-100 pt-3 text-xl font-bold text-brand-700">{money(w.book_value)}</p>
+              <p className="mt-3 border-t border-slate-100 dark:border-slate-800 pt-3 text-xl font-bold text-brand-700">{money(w.book_value)}</p>
               <div className="mt-3 flex gap-2"><Button variant="secondary" className="flex-1" onClick={() => openTx('BUY', w)}>Comprar</Button><Button variant="secondary" className="flex-1" onClick={() => openTx('SELL', w)}>Vender</Button></div>
             </Card>
           ))}
-          <button onClick={() => { setOpen(true); setError('') }} className="flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-200 text-sm font-medium text-slate-400 transition hover:border-brand-300 hover:text-brand-600">
+          <button onClick={() => { setOpen(true); setError('') }} className="flex min-h-[220px] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-400 transition hover:border-brand-300 hover:text-brand-600">
             <Plus size={22} /> Nueva billetera
           </button>
         </div>
@@ -92,7 +92,7 @@ export default function Crypto() {
                 <thead><tr><th>Fecha</th><th>Billetera</th><th>Tipo</th><th className="text-right">Cantidad</th><th className="text-right">Precio</th><th className="text-right">Total CUP</th><th>Referencia</th></tr></thead>
                 <tbody>
                   {txs.map((t) => (
-                    <tr key={t.id}><td className="text-slate-500">{date(t.date)}</td><td>{t.wallet_name} <span className="text-xs text-slate-400">{t.currency_code}</span></td><td><Badge tone={t.transaction_type === 'BUY' || t.transaction_type === 'RECEIVE' ? 'green' : t.transaction_type === 'SELL' ? 'amber' : 'violet'}>{t.transaction_type}</Badge></td><td className="text-right tabular-nums">{number(t.quantity, 8)}</td><td className="text-right tabular-nums">{money(t.unit_price)}</td><td className="text-right font-semibold tabular-nums">{money(t.total_cup)}</td><td className="text-slate-500">{t.reference || '—'}</td></tr>
+                    <tr key={t.id}><td className="text-slate-500 dark:text-slate-400">{date(t.date)}</td><td>{t.wallet_name} <span className="text-xs text-slate-400">{t.currency_code}</span></td><td><Badge tone={t.transaction_type === 'BUY' || t.transaction_type === 'RECEIVE' ? 'green' : t.transaction_type === 'SELL' ? 'amber' : 'violet'}>{t.transaction_type}</Badge></td><td className="text-right tabular-nums">{number(t.quantity, 8)}</td><td className="text-right tabular-nums">{money(t.unit_price)}</td><td className="text-right font-semibold tabular-nums">{money(t.total_cup)}</td><td className="text-slate-500 dark:text-slate-400">{t.reference || '—'}</td></tr>
                   ))}
                 </tbody>
               </table>
@@ -125,7 +125,7 @@ export default function Crypto() {
             <Field label="Comisión (CUP)"><Input type="number" step="0.01" value={txForm.fee} onChange={(e) => setTxForm({ ...txForm, fee: e.target.value })} /></Field>
             <Field label="Referencia" className="col-span-2"><Input value={txForm.reference} onChange={(e) => setTxForm({ ...txForm, reference: e.target.value })} /></Field>
           </div>
-          <p className="rounded-xl bg-slate-50 p-3 text-xs text-slate-500">El asiento se genera automáticamente contra la cuenta 255.01 y la cuenta de banco/caja. Las diferencias se registran en 924/839.</p>
+          <p className="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 text-xs text-slate-500 dark:text-slate-400">El asiento se genera automáticamente contra la cuenta 255.01 y la cuenta de banco/caja. Las diferencias se registran en 924/839.</p>
           <div className="flex justify-end gap-2"><Button type="button" variant="secondary" onClick={() => setTxOpen(false)}>Cancelar</Button><Button type="submit" loading={saving}>{txType === 'BUY' ? 'Registrar compra' : 'Registrar venta'}</Button></div>
         </form>
       </Modal>

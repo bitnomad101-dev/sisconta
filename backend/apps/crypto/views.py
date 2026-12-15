@@ -1,5 +1,7 @@
 from decimal import Decimal
-from rest_framework import viewsets, permissions, status
+from rest_framework import viewsets, permissions
+from apps.accounts.permissions import CompanyRolePermission
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from .models import CryptoWallet, CryptoTransaction
@@ -10,7 +12,7 @@ from apps.accounting.views import get_company
 
 class CryptoWalletViewSet(viewsets.ModelViewSet):
     serializer_class = CryptoWalletSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
     # Las billeteras con transacciones se conservan; se desactivan, no se eliminan.
     http_method_names = ['get', 'post', 'put', 'patch', 'head', 'options']
 
@@ -31,7 +33,7 @@ class CryptoWalletViewSet(viewsets.ModelViewSet):
 
 class CryptoTransactionViewSet(viewsets.ModelViewSet):
     serializer_class = CryptoTransactionSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
     http_method_names = ['get', 'post', 'head', 'options']
 
     def get_queryset(self):

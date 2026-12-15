@@ -1,7 +1,9 @@
 from decimal import Decimal
 from django.db.models import Sum, Q, F
 from django.utils import timezone
-from rest_framework import viewsets, permissions, status
+from rest_framework import viewsets, permissions
+from apps.accounts.permissions import CompanyRolePermission
+from rest_framework import status
 from rest_framework.decorators import action, api_view, permission_classes
 from rest_framework.response import Response
 from .models import Account, FiscalYear, JournalEntry, JournalLine
@@ -28,7 +30,7 @@ def get_company(request):
 
 class AccountViewSet(viewsets.ModelViewSet):
     serializer_class = AccountSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
     def get_queryset(self):
         company = get_company(self.request)
@@ -41,7 +43,7 @@ class AccountViewSet(viewsets.ModelViewSet):
 
 class FiscalYearViewSet(viewsets.ModelViewSet):
     serializer_class = FiscalYearSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
     def get_queryset(self):
         company = get_company(self.request)
@@ -52,7 +54,7 @@ class FiscalYearViewSet(viewsets.ModelViewSet):
 
 
 class JournalEntryViewSet(viewsets.ModelViewSet):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
     # Los asientos contabilizados no se editan ni eliminan; se anulan mediante
     # el reverso correspondiente para mantener la trazabilidad.
     http_method_names = ['get', 'post', 'head', 'options']
@@ -101,7 +103,7 @@ def _range(request):
 
 
 @api_view(['GET'])
-@permission_classes([permissions.IsAuthenticated])
+@permission_classes([permissions.IsAuthenticated, CompanyRolePermission])
 def trial_balance(request):
     company = get_company(request)
     if not company:
@@ -131,7 +133,7 @@ def trial_balance(request):
 
 
 @api_view(['GET'])
-@permission_classes([permissions.IsAuthenticated])
+@permission_classes([permissions.IsAuthenticated, CompanyRolePermission])
 def ledger(request, account_id):
     company = get_company(request)
     account = Account.objects.filter(pk=account_id, company=company).first()
@@ -158,7 +160,7 @@ def ledger(request, account_id):
 
 
 @api_view(['GET'])
-@permission_classes([permissions.IsAuthenticated])
+@permission_classes([permissions.IsAuthenticated, CompanyRolePermission])
 def income_statement(request):
     company = get_company(request)
     if not company:
@@ -199,7 +201,7 @@ def income_statement(request):
 
 
 @api_view(['GET'])
-@permission_classes([permissions.IsAuthenticated])
+@permission_classes([permissions.IsAuthenticated, CompanyRolePermission])
 def balance_sheet(request):
     company = get_company(request)
     if not company:

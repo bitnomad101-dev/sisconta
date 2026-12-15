@@ -3,6 +3,7 @@ import { Calculator, Plus, TrendingUp } from 'lucide-react'
 import { api } from '../api/client'
 import { useCompanyId } from '../hooks/useAuth'
 import { useApi } from '../hooks/useApi'
+import { CanWrite } from '../components/Can'
 import { Card, CardHeader, PageHeader, Spinner, Button, Input, Select, Field, Badge, EmptyState, Alert, Modal, StatCard } from '../components/ui'
 import { money, date, today } from '../utils/format'
 import type { Tax, TaxScale } from '../types'
@@ -53,7 +54,7 @@ export default function Taxes() {
   return (
     <div>
       <PageHeader title="Impuestos y contribuciones" subtitle="Régimen tributario MIPYME · Resolución 306/2023 y normativa vigente"
-        actions={<Button onClick={() => { setOpen(true); setError('') }}><Plus size={16} /> Registrar declaración</Button>} />
+        actions={<CanWrite><Button onClick={() => { setOpen(true); setError('') }}><Plus size={16} /> Registrar declaración</Button></CanWrite>} />
 
       <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Impuesto ventas del mes" value={money(sumData?.total_sales_tax ?? 0)} hint={`${date(monthStart)} – ${date(today())}`} icon={<Calculator size={20} />} tone="green" />
@@ -75,7 +76,7 @@ export default function Taxes() {
                     <td>{t.name}</td>
                     <td><Badge tone="blue">{typeLabel[t.tax_type] ?? t.tax_type}</Badge></td>
                     <td className="text-right font-semibold">{Number(t.rate).toFixed(2)}%</td>
-                    <td className="text-xs text-slate-500">{t.base}</td>
+                    <td className="text-xs text-slate-500 dark:text-slate-400">{t.base}</td>
                     <td>{t.price_included ? <Badge tone="green">Sí</Badge> : <Badge>No</Badge>}</td>
                   </tr>
                 ))}
@@ -86,14 +87,14 @@ export default function Taxes() {
 
         <Card>
           <CardHeader title="Resumen del mes" subtitle="Por tipo de impuesto" />
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {(sumData?.sales_taxes ?? []).map((r: any) => (
               <div key={r.tax__id} className="flex items-center justify-between px-5 py-3">
                 <div><p className="text-sm font-medium">{r.tax__name}</p><p className="text-xs text-slate-400">Base {money(r.base)}</p></div>
                 <p className="font-semibold">{money(r.tax_amount)}</p>
               </div>
             ))}
-            {(!sumData?.sales_taxes || sumData.sales_taxes.length === 0) && <p className="px-5 py-8 text-sm text-slate-500">Sin ventas con impuestos este mes.</p>}
+            {(!sumData?.sales_taxes || sumData.sales_taxes.length === 0) && <p className="px-5 py-8 text-sm text-slate-500 dark:text-slate-400">Sin ventas con impuestos este mes.</p>}
           </div>
         </Card>
       </div>
@@ -101,9 +102,9 @@ export default function Taxes() {
       <div className="mt-6 grid gap-6 xl:grid-cols-2">
         <Card>
           <CardHeader title="Escalas del impuesto sobre ingresos personales" subtitle="Ley 174/2024, mantenida por Ley 181/2025" />
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {scales.map((s) => (
-              <button key={s.id} onClick={() => setSelectedScale(s)} className="flex w-full items-center justify-between px-5 py-3 text-left hover:bg-slate-50">
+              <button key={s.id} onClick={() => setSelectedScale(s)} className="flex w-full items-center justify-between px-5 py-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800">
                 <div><p className="text-sm font-medium">{s.name}</p><p className="text-xs text-slate-400">{s.kind === 'MONTHLY' ? 'Retención mensual' : 'Liquidación anual'} · Mínimo exento {money(s.exempt_minimum)}</p></div>
                 <span className="text-sm font-semibold text-brand-600">{s.brackets.length} tramos</span>
               </button>
@@ -119,7 +120,7 @@ export default function Taxes() {
                 <thead><tr><th>Impuesto</th><th>Período</th><th className="text-right">Importe</th><th>Estado</th></tr></thead>
                 <tbody>
                   {declarations.map((d: any) => (
-                    <tr key={d.id}><td>{d.tax_name}</td><td className="text-slate-500">{date(d.period_start)} – {date(d.period_end)}</td><td className="text-right font-semibold">{money(d.amount)}</td><td><Badge tone={d.status === 'PAID' ? 'green' : 'amber'}>{d.status}</Badge></td></tr>
+                    <tr key={d.id}><td>{d.tax_name}</td><td className="text-slate-500 dark:text-slate-400">{date(d.period_start)} – {date(d.period_end)}</td><td className="text-right font-semibold">{money(d.amount)}</td><td><Badge tone={d.status === 'PAID' ? 'green' : 'amber'}>{d.status}</Badge></td></tr>
                   ))}
                 </tbody>
               </table>
@@ -151,7 +152,7 @@ export default function Taxes() {
 
       <Modal open={!!selectedScale} onClose={() => setSelectedScale(null)} title={selectedScale?.name ?? ''} wide>
         {selectedScale && (
-          <div className="overflow-hidden rounded-xl border border-slate-200">
+          <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
             <table className="table-base">
               <thead><tr><th>Desde</th><th>Hasta</th><th className="text-right">Tasa</th></tr></thead>
               <tbody>

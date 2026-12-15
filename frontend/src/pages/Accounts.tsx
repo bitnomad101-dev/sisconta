@@ -3,6 +3,7 @@ import { Plus, Search, BookOpen } from 'lucide-react'
 import { api } from '../api/client'
 import { useCompanyId } from '../hooks/useAuth'
 import { useApi } from '../hooks/useApi'
+import { CanWrite } from '../components/Can'
 import { Card, PageHeader, Spinner, Button, Input, Select, Field, Modal, Badge, EmptyState, Alert, Tabs } from '../components/ui'
 import { money } from '../utils/format'
 import type { Account } from '../types'
@@ -54,10 +55,10 @@ export default function Accounts() {
   return (
     <div>
       <PageHeader title="Plan de cuentas" subtitle="Nomenclador conforme a la Resolución 494/2016 del MFP"
-        actions={<Button onClick={() => setOpen(true)}><Plus size={16} /> Nueva cuenta</Button>} />
+        actions={<CanWrite><Button onClick={() => setOpen(true)}><Plus size={16} /> Nueva cuenta</Button></CanWrite>} />
 
       <Card>
-        <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-slate-100 dark:border-slate-800 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative max-w-sm flex-1">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <Input placeholder="Buscar por código o nombre…" className="pl-9" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -76,10 +77,10 @@ export default function Accounts() {
               <tbody>
                 {filtered.map((a) => (
                   <tr key={a.id}>
-                    <td className="font-mono text-xs font-semibold text-slate-900">{a.code}</td>
-                    <td className={a.postable ? 'font-medium text-slate-800' : 'font-semibold text-slate-900'} style={{ paddingLeft: `${8 + (a.code.split('.').length - 1) * 18}px` }}>{a.name}</td>
+                    <td className="font-mono text-xs font-semibold text-slate-900 dark:text-slate-100">{a.code}</td>
+                    <td className={a.postable ? 'font-medium text-slate-800 dark:text-slate-100' : 'font-semibold text-slate-900 dark:text-slate-100'} style={{ paddingLeft: `${8 + (a.code.split('.').length - 1) * 18}px` }}>{a.name}</td>
                     <td><Badge tone={typeTones[a.account_type]}>{typeLabels[a.account_type]}</Badge></td>
-                    <td className="text-slate-500">{a.nature === 'D' ? 'Deudora' : a.nature === 'C' ? 'Acreedora' : 'Mixta'}</td>
+                    <td className="text-slate-500 dark:text-slate-400">{a.nature === 'D' ? 'Deudora' : a.nature === 'C' ? 'Acreedora' : 'Mixta'}</td>
                     <td>{a.postable ? <Badge tone="green">Sí</Badge> : <span className="text-xs text-slate-400">Agrupación</span>}</td>
                     <td className="text-right tabular-nums">{money(a.opening_balance)}</td>
                   </tr>
@@ -116,7 +117,7 @@ export default function Accounts() {
             </Field>
           </div>
           <Field label="Saldo inicial"><Input type="number" step="0.01" value={form.opening_balance} onChange={(e) => setForm({ ...form, opening_balance: e.target.value })} /></Field>
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
             <input type="checkbox" checked={form.postable} onChange={(e) => setForm({ ...form, postable: e.target.checked })} className="rounded border-slate-300" />
             Acepta movimientos contables
           </label>

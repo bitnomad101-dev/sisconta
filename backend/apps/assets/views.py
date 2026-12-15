@@ -1,5 +1,7 @@
 from decimal import Decimal
-from rest_framework import viewsets, permissions, status
+from rest_framework import viewsets, permissions
+from apps.accounts.permissions import CompanyRolePermission
+from rest_framework import status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from .models import FixedAsset, DepreciationEntry
@@ -10,7 +12,7 @@ from apps.accounting.views import get_company
 
 class FixedAssetViewSet(viewsets.ModelViewSet):
     serializer_class = FixedAssetSerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
     # Un activo con depreciaciones o baja no se elimina; se conserva para auditoría.
     http_method_names = ['get', 'post', 'put', 'patch', 'head', 'options']
 
@@ -38,7 +40,7 @@ class FixedAssetViewSet(viewsets.ModelViewSet):
 
 class DepreciationEntryViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = DepreciationEntrySerializer
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated, CompanyRolePermission]
 
     def get_queryset(self):
         c = get_company(self.request)

@@ -70,8 +70,8 @@ export default function JournalEntryForm() {
         </Card>
 
         <Card>
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
-            <h3 className="text-sm font-semibold text-slate-800">Líneas del asiento</h3>
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-5 py-3">
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Líneas del asiento</h3>
             <Button type="button" variant="secondary" onClick={() => setLines([...lines, emptyLine()])}><Plus size={15} /> Añadir línea</Button>
           </div>
           <div className="overflow-x-auto">
@@ -102,8 +102,8 @@ export default function JournalEntryForm() {
                 ))}
               </tbody>
               <tfoot>
-                <tr className="bg-slate-50">
-                  <td colSpan={3} className="px-4 py-3 text-right text-sm font-semibold text-slate-600">Totales</td>
+                <tr className="bg-slate-50 dark:bg-slate-950">
+                  <td colSpan={3} className="px-4 py-3 text-right text-sm font-semibold text-slate-600 dark:text-slate-300">Totales</td>
                   <td className="px-4 py-3 text-right font-bold tabular-nums">{money(totalDebit)}</td>
                   <td className="px-4 py-3 text-right font-bold tabular-nums">{money(totalCredit)}</td>
                   <td></td>

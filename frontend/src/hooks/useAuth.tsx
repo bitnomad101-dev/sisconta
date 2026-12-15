@@ -2,10 +2,15 @@ import { createContext, useContext, useEffect, useMemo, useState, ReactNode } fr
 import { api, setToken, getToken } from '../api/client'
 import type { User, Company } from '../types'
 
+export type Role = 'admin' | 'accountant' | 'viewer' | null
+
 interface AuthState {
   user: User | null
   companies: Company[]
   company: Company | null
+  role: Role
+  canWrite: boolean
+  isAdmin: boolean
   loading: boolean
   login: (username: string, password: string) => Promise<void>
   logout: () => Promise<void>
@@ -81,9 +86,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const company = useMemo(() => companies.find((c) => c.id === companyId) ?? null, [companies, companyId])
+  const role = useMemo<Role>(() => {
+    if (!user || !companyId) return null
+    if (user.is_superuser) return 'admin'
+    const m = user.companies?.find((c) => c.id === companyId)
+    return (m?.role as Role) ?? null
+  }, [user, companyId])
+  const canWrite = role === 'admin' || role === 'accountant'
+  const isAdmin = role === 'admin'
 
   return (
-    <AuthContext.Provider value={{ user, companies, company, loading, login, logout, selectCompany, refresh }}>
+    <AuthContext.Provider value={{ user, companies, company, role, canWrite, isAdmin, loading, login, logout, selectCompany, refresh }}>
       {children}
     </AuthContext.Provider>
   )

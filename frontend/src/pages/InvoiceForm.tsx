@@ -153,15 +153,15 @@ export default function InvoiceForm({ type }: { type: 'SALE' | 'PURCHASE' }) {
             </Field>
             <Field label="Referencia / notas"><Input value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Opcional" /></Field>
           </div>
-          <label className="mt-4 flex items-center gap-2 text-sm text-slate-700">
+          <label className="mt-4 flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
             <input type="checkbox" checked={priceIncludesTax} onChange={(e) => setPriceIncludesTax(e.target.checked)} className="rounded border-slate-300" />
             Los precios incluyen impuestos
           </label>
         </Card>
 
         <Card>
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
-            <h3 className="text-sm font-semibold text-slate-800">Líneas de la factura</h3>
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 px-5 py-3">
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Líneas de la factura</h3>
             <Button type="button" variant="secondary" onClick={() => setLines([...lines, emptyLine()])}><Plus size={15} /> Añadir línea</Button>
           </div>
           <div className="overflow-x-auto">
@@ -196,15 +196,15 @@ export default function InvoiceForm({ type }: { type: 'SALE' | 'PURCHASE' }) {
         </Card>
 
         <div className="flex flex-col items-end gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="text-sm text-slate-500">
+          <div className="text-sm text-slate-500 dark:text-slate-400">
             {company && <Badge tone="green">Régimen {company.fiscal_regime ?? 'MIPYME'}</Badge>}
             <p className="mt-2 max-w-md">Los impuestos se calculan según la configuración vigente y se registran automáticamente en el asiento contable.</p>
           </div>
           <Card className="w-full max-w-sm p-5">
             <div className="space-y-2 text-sm">
-              <div className="flex justify-between"><span className="text-slate-500">Subtotal</span><span className="tabular-nums">{money(subtotal, currencyCode)}</span></div>
-              <div className="flex justify-between"><span className="text-slate-500">Impuestos</span><span className="tabular-nums">{money(taxTotal, currencyCode)}</span></div>
-              <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold"><span>Total</span><span className="tabular-nums">{money(total, currencyCode)}</span></div>
+              <div className="flex justify-between"><span className="text-slate-500 dark:text-slate-400">Subtotal</span><span className="tabular-nums">{money(subtotal, currencyCode)}</span></div>
+              <div className="flex justify-between"><span className="text-slate-500 dark:text-slate-400">Impuestos</span><span className="tabular-nums">{money(taxTotal, currencyCode)}</span></div>
+              <div className="flex justify-between border-t border-slate-200 dark:border-slate-700 pt-2 text-base font-bold"><span>Total</span><span className="tabular-nums">{money(total, currencyCode)}</span></div>
             </div>
             <div className="mt-4 flex gap-2">
               <Link to={base} className="flex-1"><Button type="button" variant="secondary" className="w-full">Cancelar</Button></Link>

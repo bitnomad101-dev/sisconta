@@ -3,6 +3,7 @@ import { Plus, Landmark, Trash2, TrendingDown } from 'lucide-react'
 import { api } from '../api/client'
 import { useCompanyId } from '../hooks/useAuth'
 import { useApi } from '../hooks/useApi'
+import { CanWrite } from '../components/Can'
 import { Card, PageHeader, Spinner, Button, Input, Select, Field, Modal, Badge, EmptyState, Alert, StatCard } from '../components/ui'
 import { money, date, today, statusLabel } from '../utils/format'
 import type { FixedAsset } from '../types'
@@ -57,7 +58,7 @@ export default function Assets() {
   return (
     <div>
       <PageHeader title="Activos fijos" subtitle="Control, depreciación y baja de activos tangibles e intangibles"
-        actions={<Button onClick={() => { setOpen(true); setError('') }}><Plus size={16} /> Nuevo activo</Button>} />
+        actions={<CanWrite><Button onClick={() => { setOpen(true); setError('') }}><Plus size={16} /> Nuevo activo</Button></CanWrite>} />
       <div className="mb-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Costo de adquisición" value={money(totalCost)} icon={<Landmark size={20} />} tone="blue" />
         <StatCard label="Depreciación acumulada" value={money(totalDep)} icon={<TrendingDown size={20} />} tone="amber" />
@@ -74,8 +75,8 @@ export default function Assets() {
                   <tr key={a.id}>
                     <td className="font-mono text-xs font-semibold">{a.code}</td>
                     <td className="font-medium">{a.name}</td>
-                    <td className="text-slate-500">{a.category || '—'}</td>
-                    <td className="text-slate-500">{date(a.acquisition_date)}</td>
+                    <td className="text-slate-500 dark:text-slate-400">{a.category || '—'}</td>
+                    <td className="text-slate-500 dark:text-slate-400">{date(a.acquisition_date)}</td>
                     <td className="text-right tabular-nums">{money(a.acquisition_cost)}</td>
                     <td className="text-right tabular-nums">{money(a.accumulated_depreciation)}</td>
                     <td className="text-right font-semibold tabular-nums">{money(a.book_value)}</td>
@@ -114,7 +115,7 @@ export default function Assets() {
       <Modal open={!!depAsset} onClose={() => setDepAsset(null)} title={`Depreciar ${depAsset?.name ?? ''}`}>
         <form onSubmit={depreciate} className="space-y-4">
           {error && <Alert>{error}</Alert>}
-          <p className="rounded-xl bg-slate-50 p-3 text-sm text-slate-600">Depreciación mensual calculada: <strong>{money(depAsset?.monthly_depreciation ?? 0)}</strong></p>
+          <p className="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 text-sm text-slate-600 dark:text-slate-300">Depreciación mensual calculada: <strong>{money(depAsset?.monthly_depreciation ?? 0)}</strong></p>
           <div className="grid grid-cols-3 gap-3">
             <Field label="Año"><Input type="number" value={depForm.year} onChange={(e) => setDepForm({ ...depForm, year: e.target.value })} /></Field>
             <Field label="Mes"><Input type="number" min="1" max="12" value={depForm.month} onChange={(e) => setDepForm({ ...depForm, month: e.target.value })} /></Field>
