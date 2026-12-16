@@ -52,8 +52,8 @@ export default function AppLayout() {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       {/* Mobile overlay */}
       {open && <div className="fixed inset-0 z-40 bg-slate-900/30 lg:hidden" onClick={() => setOpen(false)} />}
-      <aside className={`fixed inset-y-0 left-0 z-50 w-72 transform border-r border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 transition-transform dark:border-slate-800 dark:bg-slate-900 lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="flex h-16 items-center justify-between border-b border-slate-100 dark:border-slate-800 px-5 dark:border-slate-800">
+      <aside className={`fixed inset-y-0 left-0 z-50 w-72 transform border-r border-slate-200 bg-white transition-transform dark:border-slate-800 dark:bg-slate-900 lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div className="flex h-16 items-center justify-between border-b border-slate-100 px-5 dark:border-slate-800">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm">
               <Calculator size={19} />
@@ -67,7 +67,7 @@ export default function AppLayout() {
         </div>
         <div className="px-3 py-3">
           <div className="relative">
-            <button onClick={() => setMenu((v) => !v)} className="flex w-full items-center gap-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 px-3 py-2.5 text-left hover:bg-slate-50 dark:hover:bg-slate-800 dark:border-slate-700 dark:bg-slate-800/70 dark:hover:bg-slate-800">
+            <button onClick={() => setMenu((v) => !v)} className="flex w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-left hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/70 dark:hover:bg-slate-800">
               <Building2 size={16} className="shrink-0 text-slate-400" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{company?.name ?? 'Seleccionar empresa'}</p>
@@ -76,7 +76,7 @@ export default function AppLayout() {
               <ChevronDown size={15} className="text-slate-400" />
             </button>
             {menu && (
-              <div className="absolute left-0 right-0 top-full z-10 mt-1 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg dark:border-slate-700 dark:bg-slate-900">
+              <div className="absolute left-0 right-0 top-full z-10 mt-1 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
                 {companies.map((c) => (
                   <button key={c.id} onClick={() => { selectCompany(c.id); setMenu(false) }}
                     className={`block w-full px-3 py-2.5 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800 ${c.id === company?.id ? 'bg-brand-50 font-semibold text-brand-700 dark:bg-brand-900/30 dark:text-brand-300' : 'text-slate-700 dark:text-slate-200'}`}>
@@ -96,7 +96,7 @@ export default function AppLayout() {
             const Icon = item.icon
             return (
               <NavLink key={item.to} to={item.to} end={item.to === '/'} onClick={() => setOpen(false)}
-                className={({ isActive }) => `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${isActive ? 'bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'}`}>
+                className={({ isActive }) => `flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${isActive ? 'bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100'}`}>
                 <Icon size={17} /> {item.label}
               </NavLink>
             )
@@ -114,14 +114,17 @@ export default function AppLayout() {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <button onClick={() => setDark((v) => !v)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" title={dark ? 'Modo claro' : 'Modo oscuro'} aria-label={dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}>
+              {dark ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
             <div className="hidden text-right sm:block">
               <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{user?.first_name || user?.username}</p>
-              <p className="text-xs text-slate-400">{user?.is_superuser ? 'Administrador' : 'Usuario'}</p>
+              <p className="text-xs text-slate-400 dark:text-slate-500">{role ? roleLabel[role] : (user?.is_superuser ? 'Administrador' : 'Usuario')}</p>
             </div>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-700">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
               {(user?.first_name || user?.username || 'U').slice(0, 1).toUpperCase()}
             </div>
-            <button onClick={doLogout} className="rounded-xl p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600" title="Cerrar sesión"><LogOut size={18} /></button>
+            <button onClick={doLogout} className="rounded-xl p-2 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40" title="Cerrar sesión"><LogOut size={18} /></button>
           </div>
         </header>
         <main className="px-4 py-6 lg:px-8 lg:py-8"><Outlet /></main>
